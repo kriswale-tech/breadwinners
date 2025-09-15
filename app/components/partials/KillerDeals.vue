@@ -4,9 +4,12 @@
             <h2 class="text-3xl font-lora text-center mb-8">Killer Deals</h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-x-6 gap-y-12">
-                <CardsKillerDealsCard v-for="bread in breadData" :key="bread.id" :bread="bread" />
+                <CardsKillerDealsCard v-for="bread in breadData" :key="bread.id" :bread="bread"
+                    @add-to-basket="(data) => selectedDeal = data" />
             </div>
         </div>
+
+        <KillerDealsAddModal v-if="selectedDeal" :deal="selectedDeal" @close="selectedDeal = null" />
     </section>
 </template>
 
@@ -24,6 +27,8 @@ interface Bread {
     ingredients: string[]
     allergens: string[]
 }
+
+const selectedDeal = ref<Bread | null>(null)
 </script>
 
 <style scoped></style>

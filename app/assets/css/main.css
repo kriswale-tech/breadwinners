@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+    /* fonts */
+    --font-lora: "Lora", serif;
+    --font-dancing-script: "Dancing Script", cursive;
+    --font-lato: "Lato", sans-serif;
+
+    --font-montserrat: "Montserrat", sans-serif;
+    --font-merienda: "Merienda", cursive;
+    --font-inter: "Inter", sans-serif;
+
+    /* colors */
+    --color-primary-yellow: rgb(237, 218, 82);
+    --color-primary-blue: rgb(29, 73, 167);
+    --color-app-bg: rgb(246, 246, 246);
+
+
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+      }
+}
+
+@layer components {
+    .max-width {
+        @apply max-w-[1440px] mx-auto px-4;
+    }
+    
+    .hide-scrollbar {
+        /* Webkit browsers (Chrome, Safari, Edge) */
+        -webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Firefox */
+        scrollbar-width: none;
+        
+        /* IE and Edge */
+        -ms-overflow-style: none;
+    }
+}

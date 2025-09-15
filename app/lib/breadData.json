@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Brioche Bread",
+    "description": "Rich and buttery French bread with a golden crust and tender crumb, perfect for breakfast or dessert.",
+    "price": 6.99,
+    "image": "/images/bread-images/13EATrex-LD-briocherex-blfk-jumbo.jpg",
+    "category": "Sweet Bread",
+    "ingredients": ["Flour", "Butter", "Eggs", "Sugar", "Yeast"],
+    "allergens": ["Gluten", "Dairy", "Eggs"]
+  },
+  {
+    "id": 2,
+    "name": "French Baguette",
+    "description": "Classic French bread with a crispy crust and airy interior, perfect for sandwiches or as a side.",
+    "price": 4.5,
+    "image": "/images/bread-images/AR-7846-french-bread-ddmfs-4x3-beauty-a2130aa712974dcf98f533b3939f894f.jpg",
+    "category": "Artisan Bread",
+    "ingredients": ["Flour", "Water", "Salt", "Yeast"],
+    "allergens": ["Gluten"]
+  },
+  {
+    "id": 4,
+    "name": "Sandwich Bread",
+    "description": "Classic white bread perfect for sandwiches, toast, or any everyday bread needs.",
+    "price": 3.99,
+    "image": "/images/bread-images/Homemade-Sandwich-Bread-0008.jpg",
+    "category": "Everyday Bread",
+    "ingredients": ["Flour", "Water", "Salt", "Yeast", "Oil"],
+    "allergens": ["Gluten"]
+  },
+  {
+    "id": 5,
+    "name": "Artisan Sourdough",
+    "description": "Handcrafted sourdough with natural fermentation, featuring a tangy flavor and chewy texture.",
+    "price": 7.5,
+    "image": "/images/bread-images/IMG_4692.jpg",
+    "category": "Artisan Bread",
+    "ingredients": ["Flour", "Water", "Salt", "Sourdough Starter"],
+    "allergens": ["Gluten"]
+  },
+  {
+    "id": 6,
+    "name": "Irish Soda Bread",
+    "description": "Traditional Irish bread made with baking soda, featuring a dense texture and slightly tangy taste.",
+    "price": 4.75,
+    "image": "/images/bread-images/irishsodabread_67445_16x9.jpg",
+    "category": "Traditional Bread",
+    "ingredients": ["Flour", "Buttermilk", "Baking Soda", "Salt"],
+    "allergens": ["Gluten", "Dairy"]
+  },
+  {
+    "id": 7,
+    "name": "Multigrain Loaf",
+    "description": "Nutritious bread packed with whole grains, seeds, and nuts for a hearty, healthy option.",
+    "price": 6.25,
+    "image": "/images/bread-images/istockphoto-1129408124-612x612.jpg",
+    "category": "Healthy Bread",
+    "ingredients": [
+      "Whole Wheat Flour",
+      "Oats",
+      "Sunflower Seeds",
+      "Flax Seeds",
+      "Yeast"
+    ],
+    "allergens": ["Gluten", "Nuts"]
+  },
+  {
+    "id": 8,
+    "name": "Fresh Dinner Rolls",
+    "description": "Soft and warm dinner rolls perfect for accompanying any meal or as a snack.",
+    "price": 2.99,
+    "image": "/images/bread-images/Korb_mit_Brötchen.JPG",
+    "category": "Rolls",
+    "ingredients": ["Flour", "Milk", "Butter", "Sugar", "Yeast"],
+    "allergens": ["Gluten", "Dairy"]
+  },
+  {
+    "id": 9,
+    "name": "Rustic Country Bread",
+    "description": "Hearty country-style bread with a thick crust and dense, flavorful crumb.",
+    "price": 5.99,
+    "image": "/images/bread-images/photo-1608198093002-ad4e005484ec.jpg",
+    "category": "Artisan Bread",
+    "ingredients": ["Whole Wheat Flour", "Water", "Salt", "Yeast"],
+    "allergens": ["Gluten"]
+  },
+  {
+    "id": 10,
+    "name": "Classic White Bread",
+    "description": "Traditional white bread with a soft texture and mild flavor, perfect for everyday use.",
+    "price": 3.5,
+    "image": "/images/bread-images/white-bread-1.jpg",
+    "category": "Everyday Bread",
+    "ingredients": ["White Flour", "Water", "Salt", "Yeast", "Sugar"],
+    "allergens": ["Gluten"]
+  }
+]

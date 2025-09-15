@@ -1,0 +1,70 @@
+import type { BreadType, Option } from "~/types/breadTypes";
+
+interface OrderType1 extends BreadType {
+  quantity: number;
+}
+interface OrderType2 extends Option {
+  quantity: number;
+}
+
+type Order = OrderType1 | OrderType2;
+
+export const useOrderStore = defineStore(
+  "order",
+  () => {
+    const order = ref<Order[]>([]);
+
+    const totalPrice = computed(() => {
+      return order.value.reduce(
+        (acc, item) => acc + item.price * item.quantity,
+        0
+      );
+    });
+
+    const itemCount = computed(() => {
+      return order.value.length;
+    });
+
+    const addToOrder = (bread: BreadType | Option) => {
+      order.value.push({ ...bread, quantity: 1 });
+    };
+
+    const removeFromOrder = (id: number) => {
+      order.value = order.value.filter((item) => item.id !== id);
+    };
+
+    const clearOrder = () => {
+      order.value = [];
+    };
+
+    const increaseQuantity = (id: number) => {
+      order.value = order.value.map((item) =>
+        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+      );
+    };
+
+    const decreaseQuantity = (id: number) => {
+      if (order.value.find((item) => item.id === id)?.quantity === 1) {
+        removeFromOrder(id);
+        return;
+      }
+      order.value = order.value.map((item) =>
+        item.id === id ? { ...item, quantity: item.quantity - 1 } : item
+      );
+    };
+
+    return {
+      order,
+      addToOrder,
+      removeFromOrder,
+      clearOrder,
+      totalPrice,
+      itemCount,
+      increaseQuantity,
+      decreaseQuantity,
+    };
+  },
+  {
+    persist: true,
+  }
+);

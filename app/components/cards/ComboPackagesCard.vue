@@ -1,5 +1,5 @@
 <template>
-    <div class="relative bg-cover bg-center bg-no-repeat min-h-48 rounded-3xl overflow-hidden"
+    <div class="relative bg-cover bg-center bg-no-repeat min-h-48 rounded-3xl overflow-hidden snap-center"
         :style="{ backgroundImage: `url(${props.bread.image})` }">
 
         <!-- Gradient Overlay -->
@@ -15,7 +15,7 @@
 
                 <!-- Description -->
                 <p class="text-sm mb-3  drop-shadow-lg">
-                    {{ props.bread.description }}
+                    {{ props.bread?.includes?.join(', ') }}
                 </p>
 
                 <!-- Price -->
@@ -25,9 +25,15 @@
 
                 <!-- Add to Basket Button -->
                 <div class="flex justify-end">
-                    <button
-                        class="bg-black text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-800 hover:scale-105 active:scale-95 transition-all duration-300 font-montserrat">
-                        Add Combo to Basket
+                    <button @click="addToOrder"
+                        class="bg-black text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-800 hover:scale-105 active:scale-95 transition-all duration-300 font-montserrat"
+                        :class="{ '!bg-red-300 !text-white': addedToOrder }">
+                        <ClientOnly>
+                            {{ addedToOrder ? 'Remove from Basket' : 'Add Combo to Basket' }}
+                            <template #fallback>
+                                Add to Basket
+                            </template>
+                        </ClientOnly>
                     </button>
                 </div>
             </div>
@@ -36,18 +42,24 @@
 </template>
 
 <script setup lang="ts">
+import type { BreadType } from '~/types/breadTypes';
+
 // Props
-interface Bread {
-    id: number
-    name: string
-    description: string
-    price: number
-    image: string
-}
+
 
 const props = defineProps<{
-    bread: Bread
+    bread: BreadType
 }>()
+
+const addedToOrder = computed(() => {
+    return orderStore.order.some((item) => item.id === props.bread.id)
+})
+
+const orderStore = useOrderStore()
+
+const addToOrder = () => {
+    addedToOrder.value ? orderStore.removeFromOrder(props.bread.id) : orderStore.addToOrder(props.bread)
+}
 </script>
 
 <style scoped></style>

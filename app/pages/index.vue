@@ -12,9 +12,15 @@
 
         <!-- signature bread -->
         <div class="">
-            <PartialsSignatureBread />
-            <PartialsKillerDeals />
-            <PartialsComboPackages />
+            <PartialsSignatureBread :signatureBreads="breadStore.signatureBreads" />
+            <PartialsKillerDeals :killerDealsBreads="breadStore.killerDealsBreads" />
+            <PartialsComboPackages :comboPackages="breadStore.comboPackages" />
         </div>
     </main>
 </template>
+
+<script setup lang="ts">
+import { useBreadStore } from '~/stores/bread';
+
+const breadStore = useBreadStore();
+</script>

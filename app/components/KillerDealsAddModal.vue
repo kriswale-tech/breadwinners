@@ -34,7 +34,7 @@
                     <h4 class="text-xl font-bold mb-4 font-montserrat">Options</h4>
                     <div class="overflow-x-auto hide-scrollbar">
                         <div class="flex space-x-4 pb-4">
-                            <div v-for="bread in relatedBreads" :key="bread.id" class="flex-shrink-0 w-52">
+                            <div v-for="bread in deal.options" :key="bread.id" class="flex-shrink-0 w-52">
                                 <CardsSingleBreadCard :bread="bread" />
                             </div>
                         </div>
@@ -47,21 +47,12 @@
 
 <script setup lang="ts">
 import breadData from '~/lib/breadData.json'
+import type { BreadType } from '~/types/breadTypes';
 
-// Props
-interface Deal {
-    id: number
-    name: string
-    description: string
-    price: number
-    image: string
-    category: string
-    ingredients: string[]
-    allergens: string[]
-}
 
-const props = defineProps<{
-    deal: Deal
+
+const { deal } = defineProps<{
+    deal: BreadType
 }>()
 
 // Emits
@@ -70,7 +61,7 @@ defineEmits<{
 }>()
 
 // Get related bread items (first 4 items from breadData)
-const relatedBreads = breadData.slice(0)
+
 </script>
 
 <style scoped>

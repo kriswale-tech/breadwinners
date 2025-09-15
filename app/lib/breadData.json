@@ -1,98 +1,318 @@
 [
   {
     "id": 1,
-    "name": "Brioche Bread",
-    "description": "Rich and buttery French bread with a golden crust and tender crumb, perfect for breakfast or dessert.",
-    "price": 6.99,
+    "name": " Classic buns (2)",
+    "price": 10.0,
     "image": "/images/bread-images/13EATrex-LD-briocherex-blfk-jumbo.jpg",
-    "category": "Sweet Bread",
-    "ingredients": ["Flour", "Butter", "Eggs", "Sugar", "Yeast"],
-    "allergens": ["Gluten", "Dairy", "Eggs"]
+    "category": "Signature",
+    "description": "Grandma's signature milk buns recipe",
+    "includes": ["2 buns"],
+    "featured": false,
+    "discount": 0
   },
   {
     "id": 2,
-    "name": "French Baguette",
-    "description": "Classic French bread with a crispy crust and airy interior, perfect for sandwiches or as a side.",
-    "price": 4.5,
+    "name": "Cheese rolls",
+    "price": 15,
     "image": "/images/bread-images/AR-7846-french-bread-ddmfs-4x3-beauty-a2130aa712974dcf98f533b3939f894f.jpg",
-    "category": "Artisan Bread",
-    "ingredients": ["Flour", "Water", "Salt", "Yeast"],
-    "allergens": ["Gluten"]
+    "category": "Signature",
+    "description": "Filled with Mozzarella & Cheedar cheese.",
+    "includes": ["4 rolls"],
+    "featured": false,
+    "discount": 0
+  },
+  {
+    "id": 3,
+    "name": "Deedew",
+    "price": 20,
+    "image": "/images/bread-images/istockphoto-1129408124-612x612.jpg",
+    "category": "Signature",
+    "description": "Filled with minced meat and Cheese.",
+    "includes": [],
+    "featured": false,
+    "discount": 0
   },
   {
     "id": 4,
-    "name": "Sandwich Bread",
-    "description": "Classic white bread perfect for sandwiches, toast, or any everyday bread needs.",
-    "price": 3.99,
+    "name": "Vegan delight",
+    "price": 20,
     "image": "/images/bread-images/Homemade-Sandwich-Bread-0008.jpg",
-    "category": "Everyday Bread",
-    "ingredients": ["Flour", "Water", "Salt", "Yeast", "Oil"],
-    "allergens": ["Gluten"]
+    "category": "Signature",
+    "description": "Filled with Fresh Tuna & vegan mayo.",
+    "includes": [],
+    "featured": false,
+    "discount": 0
   },
   {
     "id": 5,
-    "name": "Artisan Sourdough",
-    "description": "Handcrafted sourdough with natural fermentation, featuring a tangy flavor and chewy texture.",
-    "price": 7.5,
+    "name": "Cake in a cup",
+    "price": 35,
     "image": "/images/bread-images/IMG_4692.jpg",
-    "category": "Artisan Bread",
-    "ingredients": ["Flour", "Water", "Salt", "Sourdough Starter"],
-    "allergens": ["Gluten"]
+    "category": "Signature",
+    "description": "Cake combo in Vanilla, Red Velvet & Chocolate flavors.",
+    "includes": ["3 cakes"],
+    "featured": false,
+    "discount": 0
   },
   {
     "id": 6,
-    "name": "Irish Soda Bread",
-    "description": "Traditional Irish bread made with baking soda, featuring a dense texture and slightly tangy taste.",
-    "price": 4.75,
+    "name": "Me ne woa",
+    "price": 100,
     "image": "/images/bread-images/irishsodabread_67445_16x9.jpg",
-    "category": "Traditional Bread",
-    "ingredients": ["Flour", "Buttermilk", "Baking Soda", "Salt"],
-    "allergens": ["Gluten", "Dairy"]
+    "category": "Combo Packages",
+    "description": "One designed for you and your ride or die.",
+    "includes": ["2 Meat & Cheese Rolls", "2 Tuna rolls", "2 fresh juice"],
+    "featured": false,
+    "discount": 0
   },
   {
     "id": 7,
-    "name": "Multigrain Loaf",
-    "description": "Nutritious bread packed with whole grains, seeds, and nuts for a hearty, healthy option.",
-    "price": 6.25,
+    "name": "For the geng",
+    "price": 250,
     "image": "/images/bread-images/istockphoto-1129408124-612x612.jpg",
-    "category": "Healthy Bread",
-    "ingredients": [
-      "Whole Wheat Flour",
-      "Oats",
-      "Sunflower Seeds",
-      "Flax Seeds",
-      "Yeast"
+    "category": "Combo Packages",
+    "description": "For the geng that wants to be different.",
+    "includes": [
+      "4 Meat & Cheese Rolls",
+      "4 Tuna rolls",
+      "4 fresh juice",
+      "4 cheese rolls"
     ],
-    "allergens": ["Gluten", "Nuts"]
+    "featured": false,
+    "discount": 0
   },
   {
     "id": 8,
-    "name": "Fresh Dinner Rolls",
-    "description": "Soft and warm dinner rolls perfect for accompanying any meal or as a snack.",
-    "price": 2.99,
+    "name": "Paapa y3 guy",
+    "price": 750,
     "image": "/images/bread-images/Korb_mit_Brötchen.JPG",
-    "category": "Rolls",
-    "ingredients": ["Flour", "Milk", "Butter", "Sugar", "Yeast"],
-    "allergens": ["Gluten", "Dairy"]
+    "category": "Combo Packages",
+    "description": "Paapa y3 guy, you know what I mean.",
+    "includes": [
+      "20 Classic buns",
+      "10 Meat & Cheese Rolls",
+      "10 Tuna rolls",
+      "10 bottles of juice",
+      "10 cheese rolls"
+    ],
+    "featured": false,
+    "discount": 0
   },
   {
     "id": 9,
-    "name": "Rustic Country Bread",
-    "description": "Hearty country-style bread with a thick crust and dense, flavorful crumb.",
-    "price": 5.99,
+    "name": "Bread of life",
+    "price": 30,
     "image": "/images/bread-images/photo-1608198093002-ad4e005484ec.jpg",
-    "category": "Artisan Bread",
-    "ingredients": ["Whole Wheat Flour", "Water", "Salt", "Yeast"],
-    "allergens": ["Gluten"]
+    "category": "Killer Deals",
+    "description": "Bread that feeds 5000",
+    "includes": [],
+    "featured": false,
+    "discount": 0,
+    "options": [
+      {
+        "id": 14,
+        "name": "Sugar bread",
+        "price": 30,
+        "image": "/images/bread-images/white-bread-1.jpg",
+        "description": "Sugar bread, sugar life.",
+        "discount": 0
+      },
+      {
+        "id": 15,
+        "name": "Buttered bread",
+        "price": 30,
+        "image": "/images/bread-images/13EATrex-LD-briocherex-blfk-jumbo.jpg",
+        "description": "Buttered bread, butter life.",
+        "discount": 0
+      },
+      {
+        "id": 16,
+        "name": "Wheat bread",
+        "price": 30,
+        "image": "/images/bread-images/AR-7846-french-bread-ddmfs-4x3-beauty-a2130aa712974dcf98f533b3939f894f.jpg",
+        "description": "Wheat bread, wheat life.",
+        "discount": 0
+      }
+    ]
   },
   {
     "id": 10,
-    "name": "Classic White Bread",
-    "description": "Traditional white bread with a soft texture and mild flavor, perfect for everyday use.",
-    "price": 3.5,
+    "name": "Special loaf",
+    "price": 75,
     "image": "/images/bread-images/white-bread-1.jpg",
-    "category": "Everyday Bread",
-    "ingredients": ["White Flour", "Water", "Salt", "Yeast", "Sugar"],
-    "allergens": ["Gluten"]
+    "category": "Killer Deals",
+    "description": "Special loaf, special life.",
+    "includes": [],
+    "featured": false,
+    "discount": 0,
+    "options": [
+      {
+        "id": 17,
+        "name": "Meat & Cheese",
+        "price": 75,
+        "image": "/images/bread-images/BHG-milk-bread-4CdeIL1uKGyB5ryU8J_EED-aaa76729c86a413ca7500029edba79f0.jpg.fdmdownload",
+        "description": "Meat & Cheese, meat life.",
+        "discount": 0
+      },
+      {
+        "id": 18,
+        "name": "Tuna",
+        "price": 75,
+        "image": "/images/bread-images/Homemade-Sandwich-Bread-0008.jpg",
+        "description": "Tuna, tuna life.",
+        "discount": 0
+      },
+      {
+        "id": 19,
+        "name": "Cheese",
+        "price": 75,
+        "image": "/images/bread-images/IMG_4692.jpg",
+        "description": "Cheese, cheese life.",
+        "discount": 0
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Fresh yogurt",
+    "price": 30,
+    "image": "/images/bread-images/13EATrex-LD-briocherex-blfk-jumbo.jpg",
+    "category": "Killer Deals",
+    "description": "Fresh yogurt, fresh life.",
+    "includes": [],
+    "featured": false,
+    "discount": 0,
+    "options": [
+      {
+        "id": 20,
+        "name": "Strawberry",
+        "price": 30,
+        "image": "/images/bread-images/irishsodabread_67445_16x9.jpg",
+        "description": "Strawberry, strawberry life.",
+        "discount": 0
+      },
+      {
+        "id": 21,
+        "name": "Vanilla",
+        "price": 30,
+        "image": "/images/bread-images/istockphoto-1129408124-612x612.jpg",
+        "description": "Vanilla, vanilla life.",
+        "discount": 0
+      },
+      {
+        "id": 22,
+        "name": "Banana",
+        "price": 30,
+        "image": "/images/bread-images/Korb_mit_Brötchen.JPG",
+        "description": "Banana, banana life.",
+        "discount": 0
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Fresh juice",
+    "price": 15,
+    "image": "/images/bread-images/AR-7846-french-bread-ddmfs-4x3-beauty-a2130aa712974dcf98f533b3939f894f.jpg",
+    "category": "Killer Deals",
+    "description": "Fresh juice, fresh life.",
+    "includes": [],
+    "featured": false,
+    "discount": 0,
+    "options": [
+      {
+        "id": 23,
+        "name": "Orange",
+        "price": 15,
+        "image": "/images/bread-images/photo-1608198093002-ad4e005484ec.jpg",
+        "description": "Orange, orange life.",
+        "discount": 0
+      },
+      {
+        "id": 24,
+        "name": "Apple",
+        "price": 15,
+        "image": "/images/bread-images/white-bread-1.jpg",
+        "description": "Apple, apple life.",
+        "discount": 0
+      },
+      {
+        "id": 25,
+        "name": "Pineapple",
+        "price": 15,
+        "image": "/images/bread-images/BHG-milk-bread-4CdeIL1uKGyB5ryU8J_EED-aaa76729c86a413ca7500029edba79f0.jpg.fdmdownload",
+        "description": "Pineapple, pineapple life.",
+        "discount": 0
+      },
+      {
+        "id": 26,
+        "name": "Orange",
+        "price": 15,
+        "image": "/images/bread-images/photo-1608198093002-ad4e005484ec.jpg",
+        "description": "Orange, orange life.",
+        "discount": 0
+      },
+      {
+        "id": 27,
+        "name": "Apple",
+        "price": 15,
+        "image": "/images/bread-images/white-bread-1.jpg",
+        "description": "Apple, apple life.",
+        "discount": 0
+      },
+      {
+        "id": 28,
+        "name": "Pineapple",
+        "price": 15,
+        "image": "/images/bread-images/BHG-milk-bread-4CdeIL1uKGyB5ryU8J_EED-aaa76729c86a413ca7500029edba79f0.jpg.fdmdownload",
+        "description": "Pineapple, pineapple life.",
+        "discount": 0
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Beverages",
+    "price": 15,
+    "image": "/images/bread-images/istockphoto-1129408124-612x612.jpg",
+    "category": "Killer Deals",
+    "description": "Beverages, beverages life.",
+    "includes": "",
+    "featured": false,
+    "discount": 0,
+    "options": [
+      {
+        "id": 29,
+        "name": "Iced chocolate",
+        "price": 15,
+        "image": "/images/bread-images/Homemade-Sandwich-Bread-0008.jpg",
+        "description": "Iced tea, iced tea life.",
+        "discount": 0
+      },
+      {
+        "id": 30,
+        "name": "Hot coffee",
+        "price": 15,
+        "image": "/images/bread-images/IMG_4692.jpg",
+        "description": "Coffee, coffee life.",
+        "discount": 0
+      },
+      {
+        "id": 31,
+        "name": "Iced coffee",
+        "price": 15,
+        "image": "/images/bread-images/IMG_4692.jpg",
+        "description": "Coffee, coffee life.",
+        "discount": 0
+      },
+      {
+        "id": 32,
+        "name": "Hot chocolate",
+        "price": 15,
+        "image": "/images/bread-images/irishsodabread_67445_16x9.jpg",
+        "description": "Hot chocolate, hot chocolate life.",
+        "discount": 0
+      }
+    ]
   }
 ]

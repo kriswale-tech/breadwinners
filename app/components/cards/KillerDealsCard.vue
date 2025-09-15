@@ -1,5 +1,5 @@
 <template>
-    <div class="relative bg-cover bg-center bg-no-repeat min-h-64 rounded-3xl overflow-hidden hover:scale-105 transition-all duration-300 cursor-pointer active:scale-95"
+    <div class="relative bg-cover bg-center bg-no-repeat min-h-64 rounded-3xl overflow-hidden hover:scale-105 transition-all duration-300 cursor-pointer active:scale-95 snap-center"
         @click="emit('addToBasket', props.bread)" :style="{ backgroundImage: `url(${props.bread.image})` }">
 
         <!-- Gradient Overlay -->
@@ -31,25 +31,16 @@
 </template>
 
 <script setup lang="ts">
-// Props
-interface Bread {
-    id: number
-    name: string
-    description: string
-    price: number
-    image: string
-    category: string
-    ingredients: string[]
-    allergens: string[]
-}
+import type { BreadType } from '~/types/breadTypes';
 
+// Props
 const props = defineProps<{
-    bread: Bread
+    bread: BreadType
 }>()
 
 // Emits
 const emit = defineEmits<{
-    addToBasket: [data: Bread]
+    addToBasket: [data: BreadType]
 }>()
 </script>
 

@@ -1,5 +1,5 @@
 <template>
-    <div class="bg-white rounded-3xl relative">
+    <div class="bg-white rounded-3xl relative snap-center">
         <!-- Image Section -->
         <div class="relative h-36 overflow-hidden p-2">
             <NuxtImg :src="bread.image" :alt="bread.name" class="w-full h-full object-cover rounded-[16px]" />
@@ -8,7 +8,7 @@
         <!-- Content Section -->
         <div class="p-2 text-center">
             <!-- Bread Name -->
-            <h3 class="font-semibold text-lg text-gray-800 mb-1 font-montserrat">
+            <h3 class="font-semibold text-base uppercase text-gray-800 mb-1 font-montserrat">
                 {{ bread.name }}
             </h3>
 
@@ -23,9 +23,17 @@
             </p>
 
             <!-- Add to Basket Button - Custom Design Area -->
-            <div
-                class="absolute -bottom-4 left-[50%] translate-x-[-50%] rounded-full py-2 px-4 border border-gray-300  bg-white hover:scale-110 active:scale-95 transition-all duration-300">
-                <span class="text-sm text-black whitespace-nowrap">Add to Basket</span>
+            <div @click="addToOrder"
+                class="absolute -bottom-4 left-[50%] translate-x-[-50%] rounded-full py-2 px-4 border border-gray-300  bg-white hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+                :class="{ '!bg-red-300 !text-white': addedToOrder }">
+                <span class="text-sm text-black whitespace-nowrap">
+                    <ClientOnly>
+                        {{ addedToOrder ? 'Remove from Basket' : 'Add to Basket' }}
+                        <template #fallback>
+                            Add to Basket
+                        </template>
+                    </ClientOnly>
+                </span>
 
             </div>
         </div>
@@ -33,18 +41,23 @@
 </template>
 
 <script setup lang="ts">
-// Props
-interface Bread {
-    id: number
-    name: string
-    description: string
-    price: number
-    image: string
-}
+import type { BreadType, Option } from '~/types/breadTypes';
 
-const props = defineProps<{
-    bread: Bread
+// Props
+const { bread } = defineProps<{
+    bread: BreadType | Option
 }>()
+
+const orderStore = useOrderStore()
+
+const addedToOrder = computed(() => {
+    return orderStore.order.some((item) => item.id === bread.id)
+})
+
+
+const addToOrder = () => {
+    addedToOrder.value ? orderStore.removeFromOrder(bread.id) : orderStore.addToOrder(bread)
+}
 </script>
 
 <style scoped></style>

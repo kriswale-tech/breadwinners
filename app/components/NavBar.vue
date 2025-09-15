@@ -15,18 +15,52 @@
                 </div>
 
                 <!-- cart -->
-                <div class="">
-                    <div class="size-14">
-                        <NuxtImg src="/images/breadbasket.png" class="w-full h-full object-cover" alt="cart" />
-                    </div>
+                <div class="relative">
+                    <CartItem size="md" @click="openCart" />
                 </div>
             </div>
         </div>
     </nav>
+
+    <!-- Sticky Cart Icon (appears when scrolling) -->
+    <div v-if="showStickyCart" class="fixed top-4 right-4 z-50 transition-all duration-300 transform hover:scale-110">
+        <CartItem size="lg" variant="sticky" @click="openCart" />
+    </div>
+
+    <!-- Cart Sidebar -->
+    <CartSidebar :is-open="isCartOpen" @close="closeCart" />
 </template>
 
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
 
+// Refs
+const showStickyCart = ref(false)
+const isCartOpen = ref(false)
+
+
+// Scroll handler
+const handleScroll = () => {
+    showStickyCart.value = window.scrollY > 100
+}
+
+// Cart methods
+const openCart = () => {
+    isCartOpen.value = true
+}
+
+const closeCart = () => {
+    isCartOpen.value = false
+}
+
+// Lifecycle
+onMounted(() => {
+    window.addEventListener('scroll', handleScroll)
+})
+
+onUnmounted(() => {
+    window.removeEventListener('scroll', handleScroll)
+})
 </script>
 
 <style scoped></style>

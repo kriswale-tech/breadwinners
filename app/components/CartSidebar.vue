@@ -2,7 +2,7 @@
     <div class="fixed inset-0 z-50 overflow-hidden" :class="isOpen ? 'pointer-events-auto' : 'pointer-events-none'">
         <!-- Backdrop -->
         <div class="absolute inset-0 bg-black/50 transition-opacity duration-300"
-            :class="isOpen ? 'opacity-100' : 'opacity-0'" @click="closeCart"></div>
+            :class="isOpen ? 'opacity-100' : 'opacity-0'" @click="closeBasket"></div>
 
         <!-- Sidebar -->
         <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-xl transform transition-transform duration-300 ease-in-out flex flex-col"
@@ -16,18 +16,18 @@
                         class="px-3 py-1 text-sm bg-red-100 text-red-600 rounded-full hover:bg-red-200 transition-colors font-lato">
                         Clear All
                     </button>
-                    <button @click="closeCart"
+                    <button @click="closeBasket"
                         class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center hover:bg-gray-800 transition-colors">
                         <Icon name="mdi:close" class="text-xl" />
                     </button>
                 </div>
             </div>
 
-            <!-- Cart Items -->
+            <!-- Basket Items -->
             <div class="flex-1 overflow-y-auto p-4 min-h-0">
                 <div v-if="orderStore.order.length === 0" class="text-center py-12">
-                    <Icon name="mdi:cart-outline" class="text-6xl text-gray-300 mx-auto mb-4" />
-                    <p class="text-gray-500 font-lato">Your cart is empty</p>
+                    <Icon name="mdi:basket-outline" class="text-6xl text-gray-300 mx-auto mb-4" />
+                    <p class="text-gray-500 font-lato">Your basket is empty</p>
                 </div>
 
                 <div v-else class="space-y-4">
@@ -76,10 +76,13 @@
                 </div>
 
                 <!-- Checkout Button -->
-                <button
-                    class="w-full bg-black text-white py-3 rounded-full font-semibold hover:bg-gray-800 transition-colors font-montserrat">
-                    Proceed to Checkout
-                </button>
+                <NuxtLink to="/checkout" @click="closeBasket">
+                    <button
+                        class="w-full bg-black text-white py-3 rounded-full font-semibold hover:bg-gray-800 transition-colors font-montserrat cursor-pointer">
+                        Proceed to Checkout
+                    </button>
+                </NuxtLink>
+
             </div>
         </div>
     </div>
@@ -101,7 +104,7 @@ const emit = defineEmits<{
 }>()
 
 // Methods
-const closeCart = () => {
+const closeBasket = () => {
     emit('close')
 }
 

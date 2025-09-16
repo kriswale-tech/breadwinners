@@ -14,43 +14,43 @@
                         Bread Winners</h2>
                 </div>
 
-                <!-- cart -->
+                <!-- basket -->
                 <div class="relative">
-                    <CartItem size="md" @click="openCart" />
+                    <CartItem size="md" @click="openBasket" />
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Sticky Cart Icon (appears when scrolling) -->
-    <div v-if="showStickyCart" class="fixed top-4 right-4 z-50 transition-all duration-300 transform hover:scale-110">
-        <CartItem size="lg" variant="sticky" @click="openCart" />
+    <!-- Sticky Basket Icon (appears when scrolling) -->
+    <div v-if="showStickyBasket" class="fixed top-4 right-4 z-50 transition-all duration-300 transform hover:scale-110">
+        <CartItem size="lg" variant="sticky" @click="openBasket" />
     </div>
 
-    <!-- Cart Sidebar -->
-    <CartSidebar :is-open="isCartOpen" @close="closeCart" />
+    <!-- Basket Sidebar -->
+    <CartSidebar :is-open="isBasketOpen" @close="closeBasket" />
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 
 // Refs
-const showStickyCart = ref(false)
-const isCartOpen = ref(false)
+const showStickyBasket = ref(false)
+const isBasketOpen = ref(false)
 
 
 // Scroll handler
 const handleScroll = () => {
-    showStickyCart.value = window.scrollY > 100
+    showStickyBasket.value = window.scrollY > 100
 }
 
-// Cart methods
-const openCart = () => {
-    isCartOpen.value = true
+// Basket methods
+const openBasket = () => {
+    isBasketOpen.value = true
 }
 
-const closeCart = () => {
-    isCartOpen.value = false
+const closeBasket = () => {
+    isBasketOpen.value = false
 }
 
 // Lifecycle

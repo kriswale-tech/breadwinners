@@ -25,6 +25,10 @@ export const useOrderStore = defineStore(
       return order.value.length;
     });
 
+    const totalQuantity = computed(() => {
+      return order.value.reduce((acc, item) => acc + item.quantity, 0);
+    });
+
     const addToOrder = (bread: BreadType | Option) => {
       order.value.push({ ...bread, quantity: 1 });
     };
@@ -62,6 +66,7 @@ export const useOrderStore = defineStore(
       itemCount,
       increaseQuantity,
       decreaseQuantity,
+      totalQuantity,
     };
   },
   {

@@ -1,8 +1,8 @@
 <template>
     <button :class="buttonClasses" @click="$emit('click')">
-        <NuxtImg src="/images/breadbasket.png" class="w-full h-full object-cover" alt="cart" />
+        <NuxtImg src="/images/breadbasket.png" class="w-full h-full object-cover" alt="basket" />
 
-        <!-- Cart Item Counter -->
+        <!-- Basket Item Counter -->
         <div v-if="orderStore.itemCount > 0"
             class="absolute -top-1 -right-1 bg-primary-yellow text-primary-blue rounded-full min-w-6 h-6 flex items-center justify-center text-sm font-bold shadow-lg">
             {{ orderStore.itemCount > 99 ? '99+' : orderStore.itemCount }}

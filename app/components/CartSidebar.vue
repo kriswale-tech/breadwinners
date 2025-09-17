@@ -72,7 +72,7 @@
                     <span class="text-lg font-semibold font-montserrat">Total:</span>
                     <span class="text-2xl font-bold text-primary-blue font-montserrat">₵{{
                         orderStore.totalPrice.toFixed(2)
-                        }}</span>
+                    }}</span>
                 </div>
 
                 <!-- Checkout Button -->

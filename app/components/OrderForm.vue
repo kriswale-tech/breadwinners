@@ -101,7 +101,7 @@
                                     placeholder="Enter your complete delivery address"
                                     :class="{ 'border-red-500': errors.address }"></textarea>
                                 <p v-if="errors.address" class="mt-1 text-sm text-red-600 font-lato">{{ errors.address
-                                }}</p>
+                                    }}</p>
                             </div>
 
                             <div>
@@ -142,7 +142,7 @@
                                 <div class="flex justify-between font-semibold">
                                     <span class="font-montserrat">Total</span>
                                     <span class="font-montserrat text-primary-blue">₵{{ orderStore.totalPrice.toFixed(2)
-                                    }}</span>
+                                        }}</span>
                                 </div>
                             </div>
                         </div>
@@ -281,11 +281,33 @@ const submitOrder = async () => {
     isSubmitting.value = true
 
     try {
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 2000))
 
-        // Emit the order data
+        // items stringified into a formatted string for the message
+        const items = orderStore.order.map(item => (`${item.name} x ${item.quantity} ---- Total: ₵${item.price * item.quantity}`)).join('\n') + '\n\nTotal: ₵' + orderStore.totalPrice.toFixed(2)
+
+        const message = `
+🍞 New Breadwinners Order 🍞
+
+👤 Customer: ${form.value.name}
+📞 Phone: ${form.value.phone}
+📧 Email: ${form.value.email}
+🚗 Delivery Type: ${form.value.deliveryType}
+📝 Delivery Notes: ${form.value.deliveryNotes}
+📍 Address: ${form.value.address}
+
+🛒 Items: \n${items}
+`;
+        console.log('orderPlaced', { message })
+        const res = await $fetch('/api/order', {
+            method: 'POST',
+            body: { message }
+        }) as { success: boolean; data: any }
+
+        // if (res.success) { emit('orderPlaced', { ...form.value }) }
+        // else { alert("Failed to send order. Try again."); return }
+        console.log('res', res)
         emit('orderPlaced', { ...form.value })
+
 
         // Close modal and clear basket
         closeModal()

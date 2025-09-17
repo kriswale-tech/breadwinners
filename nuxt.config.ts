@@ -28,4 +28,12 @@ export default defineNuxtConfig({
     "pinia-plugin-persistedstate/nuxt",
     "v-gsap-nuxt",
   ],
+
+  //Runtime Config
+  runtimeConfig: {
+    sendchampApiKey: "",
+    twilioAccountSid: "",
+    twilioAuthToken: "",
+    twilioWhatsappNumber: "",
+  },
 });

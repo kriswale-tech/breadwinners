@@ -26,20 +26,20 @@ import { useBreadStore } from '~/stores/bread';
 
 const breadStore = useBreadStore();
 
-// import type { SanityDocument } from "@sanity/client";
-import { breadsQuery } from '~/utils/sanity';
-import { sanity } from '~/utils/sanity';
-const { data: breadTypes, pending, error } = await useAsyncData("breadTypes", () =>
-    sanity.fetch(breadsQuery)
-);
 
-// Access the reactive data properly
-console.log("breadTypes", breadTypes.value);
+// import { breadsQuery } from '~/utils/sanity';
+// import { sanity } from '~/utils/sanity';
+// const { data: breadTypes, pending, error } = await useAsyncData("breadTypes", () =>
+//     sanity.fetch(breadsQuery)
+// );
 
-// Watch for data changes
-watch(breadTypes, (newData) => {
-    console.log("breadTypes updated:", newData);
-}, { immediate: true });
+// // Access the reactive data properly
+// console.log("breadTypes", breadTypes.value);
+
+// // Watch for data changes
+// watch(breadTypes, (newData) => {
+//     console.log("breadTypes updated:", newData);
+// }, { immediate: true });
 
 // Use callOnce to fetch bread data only once when the page is mounted
 await callOnce('fetchBreadsFromSanity', () => breadStore.fetchBreadsFromSanity());

@@ -50,11 +50,12 @@
                         <!-- Email Field -->
                         <div>
                             <label for="email" class="block text-sm font-medium text-gray-700 font-lato mb-2">
-                                Email Address <span class="text-red-500">*</span>
+                                Email Address (Optional)
                             </label>
-                            <input id="email" v-model="form.email" type="email" required
+                            <input id="email" v-model="form.email" type="email"
                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-colors font-lato"
-                                placeholder="Enter your email address" :class="{ 'border-red-500': errors.email }" />
+                                placeholder="Enter your email address (optional)"
+                                :class="{ 'border-red-500': errors.email }" />
                             <p v-if="errors.email" class="mt-1 text-sm text-red-600 font-lato">{{ errors.email }}</p>
                         </div>
                     </div>
@@ -101,7 +102,7 @@
                                     placeholder="Enter your complete delivery address"
                                     :class="{ 'border-red-500': errors.address }"></textarea>
                                 <p v-if="errors.address" class="mt-1 text-sm text-red-600 font-lato">{{ errors.address
-                                    }}</p>
+                                }}</p>
                             </div>
 
                             <div>
@@ -134,7 +135,7 @@
                     <div class="bg-gray-50 rounded-lg p-4">
                         <h3 class="text-lg font-semibold text-gray-900 font-montserrat mb-3">Order Summary</h3>
                         <div class="space-y-2">
-                            <div v-for="item in orderStore.order" :key="item.id" class="flex justify-between text-sm">
+                            <div v-for="item in orderStore.order" :key="item._id" class="flex justify-between text-sm">
                                 <span class="font-lato">{{ item.name }} x{{ item.quantity }}</span>
                                 <span class="font-montserrat">₵{{ (item.price * item.quantity).toFixed(2) }}</span>
                             </div>
@@ -142,7 +143,7 @@
                                 <div class="flex justify-between font-semibold">
                                     <span class="font-montserrat">Total</span>
                                     <span class="font-montserrat text-primary-blue">₵{{ orderStore.totalPrice.toFixed(2)
-                                        }}</span>
+                                    }}</span>
                                 </div>
                             </div>
                         </div>
@@ -151,12 +152,12 @@
                     <!-- Form Actions -->
                     <div class="flex flex-col sm:flex-row gap-4 pt-4">
                         <button type="button" @click="closeModal"
-                            class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors font-montserrat">
+                            class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full font-semibold hover:bg-gray-50 transition-colors font-montserrat">
                             Cancel
                         </button>
 
                         <button type="submit" :disabled="isSubmitting"
-                            class="flex-1 px-6 py-3 bg-primary-blue text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors font-montserrat disabled:opacity-50 disabled:cursor-not-allowed">
+                            class="flex-1 px-6 py-3 bg-primary-blue text-white rounded-full font-semibold hover:bg-blue-700 transition-colors font-montserrat disabled:opacity-50 disabled:cursor-not-allowed">
                             <span v-if="isSubmitting" class="flex items-center justify-center">
                                 <Icon name="mdi:loading" class="animate-spin mr-2" />
                                 Processing...
@@ -177,7 +178,7 @@
 interface OrderFormData {
     name: string
     phone: string
-    email: string
+    email?: string
     deliveryType: 'delivery' | 'pickup'
     address: string
     deliveryNotes: string
@@ -255,11 +256,8 @@ const validateForm = (): boolean => {
         isValid = false
     }
 
-    // Validate email
-    if (!form.value.email.trim()) {
-        errors.value.email = 'Email address is required'
-        isValid = false
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.value.email)) {
+    // Validate email (only if provided)
+    if (form.value.email && form.value.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.value.email)) {
         errors.value.email = 'Please enter a valid email address'
         isValid = false
     }
@@ -290,10 +288,10 @@ const submitOrder = async () => {
 
 👤 Customer: ${form.value.name}
 📞 Phone: ${form.value.phone}
-📧 Email: ${form.value.email}
+📧 Email: ${form.value.email || 'N/A'}
 🚗 Delivery Type: ${form.value.deliveryType}
-📝 Delivery Notes: ${form.value.deliveryNotes}
-📍 Address: ${form.value.address}
+📝 Delivery Notes: ${form.value.deliveryNotes || 'N/A'}
+📍 Address: ${form.value.address || 'N/A'}
 
 🛒 Items: \n${items}
 `;

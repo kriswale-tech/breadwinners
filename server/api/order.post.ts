@@ -13,9 +13,6 @@ export default defineEventHandler(async (event) => {
 
   const { twilioAccountSid, twilioAuthToken, twilioWhatsappNumber } =
     useRuntimeConfig(event);
-  console.log("twilioAccountSid", twilioAccountSid);
-  console.log("twilioAuthToken", twilioAuthToken);
-  console.log("twilioWhatsappNumber", twilioWhatsappNumber);
 
   // init twilio client
   const client = twilio(twilioAccountSid, twilioAuthToken);

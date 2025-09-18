@@ -27,6 +27,7 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "pinia-plugin-persistedstate/nuxt",
     "v-gsap-nuxt",
+    "@nuxtjs/sanity",
   ],
 
   //Runtime Config
@@ -35,5 +36,11 @@ export default defineNuxtConfig({
     twilioAccountSid: "",
     twilioAuthToken: "",
     twilioWhatsappNumber: "",
+  },
+
+  //Sanity
+  sanity: {
+    projectId: "4mxxbd7i",
+    dataset: "production",
   },
 });

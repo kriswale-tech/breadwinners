@@ -26,7 +26,7 @@
 
 @layer components {
     .max-width {
-        @apply max-w-[1440px] mx-auto px-4;
+        @apply max-w-[1440px] mx-auto px-2 sm:px-4;
     }
     
     .hide-scrollbar {
@@ -40,5 +40,30 @@
         
         /* IE and Edge */
         -ms-overflow-style: none;
+    }
+
+    /* Mobile responsive utilities */
+    .text-responsive {
+        @apply sm:text-base;
+    }
+    
+    .text-responsive-lg {
+        @apply text-lg sm:text-xl lg:text-2xl;
+    }
+    
+    .text-responsive-xl {
+        @apply text-2xl sm:text-2xl lg:text-3xl;
+    }
+    
+    .gap-responsive {
+        @apply gap-3 sm:gap-4 lg:gap-6;
+    }
+    
+    .p-responsive {
+        @apply p-2 sm:p-4 lg:p-6;
+    }
+    
+    .py-responsive {
+        @apply py-4 sm:py-8 lg:py-12;
     }
 }

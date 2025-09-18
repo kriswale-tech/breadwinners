@@ -31,11 +31,11 @@
                 </div>
 
                 <div v-else class="space-y-4">
-                    <div v-for="item in orderStore.order" :key="item.id" class="bg-gray-50 p-4 rounded-lg">
+                    <div v-for="item in orderStore.order" :key="item._id" class="bg-gray-50 p-4 rounded-lg">
                         <div class="flex items-center space-x-4 mb-4">
                             <!-- Item Image -->
                             <div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                                <NuxtImg :src="item.image" :alt="item.name" class="w-full h-full object-cover" />
+                                <NuxtImg :src="item.imageUrl" :alt="item.name" class="w-full h-full object-cover" />
                             </div>
 
                             <!-- Item Details -->
@@ -48,16 +48,16 @@
 
                         <!-- Quantity Controls -->
                         <div class="flex items-center space-x-1">
-                            <button @click="orderStore.decreaseQuantity(item.id)"
+                            <button @click="orderStore.decreaseQuantity(item._id)"
                                 class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center hover:bg-gray-800 transition-colors">
                                 <Icon name="mdi:minus" class="text-2xl " />
                             </button>
                             <span class="px-1 text-center font-semibold">{{ item.quantity }}</span>
-                            <button @click="orderStore.increaseQuantity(item.id)"
+                            <button @click="orderStore.increaseQuantity(item._id)"
                                 class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center hover:bg-gray-800 transition-colors">
                                 <Icon name="mdi:plus" class="text-2xl" />
                             </button>
-                            <button @click="orderStore.removeFromOrder(item.id)" class="ml-auto">
+                            <button @click="orderStore.removeFromOrder(item._id)" class="ml-auto">
                                 <Icon name="heroicons:trash" class="text-2xl text-red-500" />
                             </button>
                         </div>
@@ -72,7 +72,7 @@
                     <span class="text-lg font-semibold font-montserrat">Total:</span>
                     <span class="text-2xl font-bold text-primary-blue font-montserrat">₵{{
                         orderStore.totalPrice.toFixed(2)
-                    }}</span>
+                        }}</span>
                 </div>
 
                 <!-- Checkout Button -->

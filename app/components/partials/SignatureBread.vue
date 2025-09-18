@@ -1,11 +1,11 @@
 <template>
-    <section class="bg-primary-blue/5 py-20">
+    <section class="bg-primary-blue/5 py-responsive">
         <div class="max-width">
-            <h2 class="text-3xl font-lora text-center mb-8">Signature Bread</h2>
+            <h2 class="text-responsive-xl font-lora text-center mb-4 sm:mb-8">Signature Bread</h2>
 
             <div
-                class="grid grid-flow-col auto-cols-[16rem] gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide p-4 hide-scrollbar">
-                <CardsSingleBreadCard v-for="bread in signatureBreads" :key="bread.id" :bread="bread" />
+                class="grid grid-flow-col auto-cols-[12rem] sm:auto-cols-[16rem] gap-responsive overflow-x-auto snap-x snap-mandatory scrollbar-hide p-2 sm:p-4 hide-scrollbar">
+                <CardsSingleBreadCard v-for="bread in signatureBreads" :key="bread._id" :bread="bread" />
             </div>
         </div>
     </section>

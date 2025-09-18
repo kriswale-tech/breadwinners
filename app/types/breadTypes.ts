@@ -1,8 +1,8 @@
 export interface Option {
-  id: number;
+  _id: string;
   name: string;
   price: number;
-  image: string;
+  imageUrl: string;
   description: string;
   includes?: string[];
   discount: number;
@@ -11,10 +11,10 @@ export interface Option {
 export type Category = "Signature" | "Combo Packages" | "Killer Deals";
 
 export interface BreadType {
-  id: number;
+  _id: string;
   name: string;
   price: number;
-  image: string;
+  imageUrl: string;
   category: Category;
   description: string;
   includes?: string[];

@@ -3,7 +3,7 @@
         <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-x-scroll">
             <!-- Modal Header -->
             <div class="flex justify-between items-center p-4">
-                <h2 class="text-2xl font-bold font-montserrat">Killer Deals 🔥</h2>
+                <h2 class="text-xl md:text-2xl font-bold font-montserrat">Killer Deals 🔥</h2>
                 <button @click="$emit('close')"
                     class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
                     <Icon name="mdi:close" class="text-xl" />
@@ -13,17 +13,19 @@
             <!-- Modal Content -->
             <div class="p-6">
                 <!-- Top Section: Image and Description -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4 md:mb-8">
                     <!-- Image Side -->
-                    <div class="relative h-64 rounded-2xl overflow-hidden">
-                        <NuxtImg :src="deal.image" :alt="deal.name" class="w-full h-full object-cover" />
+                    <div class="relative h-40 md:h-64 rounded-2xl overflow-hidden">
+                        <NuxtImg :src="deal.imageUrl" :alt="deal.name" class="w-full h-full object-cover" />
                     </div>
 
                     <!-- Description Side -->
                     <div class="flex flex-col justify-center">
-                        <h3 class="text-3xl font-bold text-gray-800 mb-4 font-montserrat">{{ deal.name }}</h3>
-                        <p class="text-gray-600 mb-6 font-lato leading-relaxed">{{ deal.description }}</p>
-                        <div class="text-4xl font-bold text-primary-blue font-montserrat">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2 md:mb-4 font-montserrat">{{
+                            deal.name }}
+                        </h3>
+                        <p class="text-gray-600 mb-2 md:mb-4 font-lato leading-relaxed">{{ deal.description }}</p>
+                        <div class="text-2xl md:text-4xl font-bold text-primary-blue font-montserrat">
                             ₵{{ deal.price.toFixed(2) }}
                         </div>
                     </div>
@@ -33,8 +35,8 @@
                 <div>
                     <h4 class="text-xl font-bold mb-4 font-montserrat">Options</h4>
                     <div class="overflow-x-auto hide-scrollbar">
-                        <div class="flex space-x-4 pb-4">
-                            <div v-for="bread in deal.options" :key="bread.id" class="flex-shrink-0 w-52">
+                        <div class="flex space-x-2 md:space-x-4 pb-4">
+                            <div v-for="bread in deal.options" :key="bread._id" class="flex-shrink-0 w-48 md:w-52">
                                 <CardsSingleBreadCard :bread="bread" />
                             </div>
                         </div>

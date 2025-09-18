@@ -4,14 +4,14 @@
             <div class="flex justify-between items-center">
                 <NuxtLink to="https://google.com" target="_blank">
                     <span class="flex items-center gap-2">
-                        <Icon class="text-2xl" name="material-symbols:location-on" /> <span>UG, Legon</span>
+                        <Icon class="text-2xl" name="material-symbols:location-on" /> <span class="hidden md:block">UG,
+                            Legon</span>
                     </span>
                 </NuxtLink>
 
                 <!-- logo -->
-                <div class="">
-                    <h2 class="text-3xl font-bold font-lora tracking-tighter text-primary-blue bg-primary-yellow p-1 ">
-                        Bread Winners</h2>
+                <div class="w-40">
+                    <NuxtImg src="/images/logo.png" class="" />
                 </div>
 
                 <!-- basket -->

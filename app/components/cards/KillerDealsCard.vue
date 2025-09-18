@@ -1,6 +1,6 @@
 <template>
     <div class="relative bg-cover bg-center bg-no-repeat min-h-64 rounded-3xl overflow-hidden hover:scale-105 transition-all duration-300 cursor-pointer active:scale-95 snap-center"
-        @click="emit('addToBasket', props.bread)" :style="{ backgroundImage: `url(${props.bread.image})` }">
+        @click="emit('addToBasket', props.bread)" :style="{ backgroundImage: `url(${props.bread.imageUrl})` }">
 
         <!-- Gradient Overlay -->
         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/85"></div>
@@ -9,13 +9,13 @@
         <div class="relative flex items-end px-4 pb-2 pt-6 min-h-64">
             <div class="text-center text-white">
                 <!-- Title -->
-                <h3 class="text-lg uppercase font-bold mb-2 font-montserrat drop-shadow-lg">
+                <h3 class="text-lg uppercase font-bold  font-montserrat drop-shadow-lg">
                     {{ props.bread.name }}
                 </h3>
 
                 <!-- Description -->
-                <p class="text-sm mb-3  drop-shadow-lg">
-                    {{ props.bread.description }}
+                <p class="text-sm my-1  drop-shadow-lg">
+                    {{props.bread.options?.map((option) => option.name).join(', ')}}
                 </p>
 
                 <!-- Price -->

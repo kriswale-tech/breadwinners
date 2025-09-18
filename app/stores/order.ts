@@ -33,27 +33,27 @@ export const useOrderStore = defineStore(
       order.value.push({ ...bread, quantity: 1 });
     };
 
-    const removeFromOrder = (id: number) => {
-      order.value = order.value.filter((item) => item.id !== id);
+    const removeFromOrder = (id: string) => {
+      order.value = order.value.filter((item) => item._id !== id);
     };
 
     const clearOrder = () => {
       order.value = [];
     };
 
-    const increaseQuantity = (id: number) => {
+    const increaseQuantity = (id: string) => {
       order.value = order.value.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+        item._id === id ? { ...item, quantity: item.quantity + 1 } : item
       );
     };
 
-    const decreaseQuantity = (id: number) => {
-      if (order.value.find((item) => item.id === id)?.quantity === 1) {
+    const decreaseQuantity = (id: string) => {
+      if (order.value.find((item) => item._id === id)?.quantity === 1) {
         removeFromOrder(id);
         return;
       }
       order.value = order.value.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity - 1 } : item
+        item._id === id ? { ...item, quantity: item.quantity - 1 } : item
       );
     };
 

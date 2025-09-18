@@ -36,9 +36,9 @@
                     <!-- Items List -->
                     <div class="space-y-4">
                         <div v-for="item in orderStore.order" :key="item._id"
-                            class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors justify-between flex-wrap">
+                            class="flex md:items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors justify-between flex-col md:flex-row ">
 
-                            <div class="flex items-start gap-4">
+                            <div class="flex items-start gap-4 md:w-[60%]">
                                 <!-- Item Image -->
                                 <div class="size-20 rounded-lg overflow-hidden flex-shrink-0">
                                     <NuxtImg :src="item.imageUrl" :alt="item.name" class="w-full h-full object-cover" />
@@ -59,11 +59,11 @@
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-4 md:w-[40%] shrink-0">
                                 <!-- Quantity Controls -->
                                 <div class="flex items-center ">
                                     <button @click="orderStore.decreaseQuantity(item._id)"
-                                        class="size-10 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center hover:bg-gray-300 transition-colors">
+                                        class="size-8 md:size-10 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center hover:bg-gray-300 transition-colors">
                                         <Icon name="mdi:minus" class="text-xl" />
                                     </button>
 
@@ -72,7 +72,7 @@
                                     </div>
 
                                     <button @click="orderStore.increaseQuantity(item._id)"
-                                        class="size-10 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center hover:bg-gray-300 transition-colors">
+                                        class="size-8 md:size-10 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center hover:bg-gray-300 transition-colors">
                                         <Icon name="mdi:plus" class="text-xl" />
                                     </button>
                                 </div>
@@ -86,7 +86,7 @@
 
                                 <!-- Remove Button -->
                                 <button @click="orderStore.removeFromOrder(item._id)"
-                                    class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center hover:bg-red-200 transition-colors">
+                                    class="size-8 md:size-10 shrink-0 rounded-full bg-red-100 text-red-600 flex items-center justify-center hover:bg-red-200 transition-colors">
                                     <Icon name="mdi:trash-can-outline" class="text-lg" />
                                 </button>
                             </div>

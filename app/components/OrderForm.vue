@@ -102,7 +102,7 @@
                                     placeholder="Enter your complete delivery address"
                                     :class="{ 'border-red-500': errors.address }"></textarea>
                                 <p v-if="errors.address" class="mt-1 text-sm text-red-600 font-lato">{{ errors.address
-                                }}</p>
+                                    }}</p>
                             </div>
 
                             <div>
@@ -143,7 +143,7 @@
                                 <div class="flex justify-between font-semibold">
                                     <span class="font-montserrat">Total</span>
                                     <span class="font-montserrat text-primary-blue">₵{{ orderStore.totalPrice.toFixed(2)
-                                    }}</span>
+                                        }}</span>
                                 </div>
                             </div>
                         </div>
@@ -298,7 +298,7 @@ const submitOrder = async () => {
         console.log('orderPlaced', { message })
         const res = await $fetch('/api/order', {
             method: 'POST',
-            body: { message }
+            body: { message, recipient: form.value.phone }
         }) as { success: boolean; data: any }
 
         // if (res.success) { emit('orderPlaced', { ...form.value }) }
